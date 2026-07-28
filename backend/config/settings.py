@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "common",
     "plans",
     "subscriptions",
+    "rest_framework",
 ]
 
 MIDDLEWARE = [
