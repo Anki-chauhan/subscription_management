@@ -1,7 +1,7 @@
 from django.utils import timezone
 
 from .base import SubscriptionState
-
+from rest_framework.exceptions import ValidationError
 
 class PaidActiveState(SubscriptionState):
     """
@@ -23,6 +23,10 @@ class PaidActiveState(SubscriptionState):
         return subscription
 
     def downgrade(self, subscription, new_plan):
+        if new_plan.name.lower() == "trial":   # ya new_plan.plan_type == "TRIAL"
+            raise ValidationError(
+                "Cannot downgrade to Trial plan."
+            )
         subscription.plan = new_plan
         subscription.plan_snapshot = new_plan.to_snapshot()
 

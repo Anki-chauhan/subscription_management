@@ -1,0 +1,267 @@
+# Subscription Management System
+
+A full-stack Subscription Management System built using **Django REST Framework** and **React (Vite)**.
+
+This project demonstrates subscription lifecycle management using the **State Pattern**, including plan selection, subscription creation, upgrade, downgrade, cancellation, and trial management.
+
+---
+
+## Tech Stack
+
+### Backend
+
+- Python 3.12+
+- Django
+- Django REST Framework
+- db.sqlite3
+
+### Frontend
+
+- React (Vite)
+- Axios
+- React Router
+
+---
+
+# Features
+
+## Plans
+
+- View all available subscription plans
+- Plan details
+  - Name
+  - Price
+  - Duration
+  - Features
+- Select a plan
+
+---
+
+## Subscription
+
+- Create subscription
+- View current subscription
+- Trial support
+- Upgrade subscription
+- Downgrade subscription
+- Cancel subscription
+
+---
+
+## Business Logic
+
+Implemented using **State Pattern**
+
+Supported states:
+
+- Trial Active
+- Trial Expired
+- Paid Active
+- Cancelled
+
+---
+
+## Project Structure
+
+### Backend
+
+```
+backend/
+    common/
+    plans/
+    subscriptions/
+    config/
+
+requirements.txt
+```
+
+### Frontend
+
+```
+frontend/
+    src/
+        api/
+        components/
+        constants/
+        pages/
+        router/
+        services/
+        styles/
+        utils/
+```
+
+---
+
+# API Endpoints
+
+## Plans
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/v1/plans/ |
+
+---
+
+## Subscription
+
+| Method | Endpoint |
+|---------|----------|
+| POST | /api/v1/subscriptions/create/ |
+| GET | /api/v1/subscriptions/ |
+| POST | /api/v1/subscriptions/{id}/upgrade/ |
+| POST | /api/v1/subscriptions/{id}/downgrade/ |
+| POST | /api/v1/subscriptions/{id}/cancel/ |
+
+---
+
+# Backend Setup
+
+## Clone Repository
+
+```bash
+git clone <https://github.com/Anki-chauhan/subscription_management.git>
+
+cd backend
+```
+
+---
+
+## Create Virtual Environment
+
+Windows
+
+```bash
+python -m venv venv
+
+venv\Scripts\activate
+```
+
+Linux / Mac
+
+```bash
+python3 -m venv venv
+
+source venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Database Migration
+
+```bash
+python manage.py makemigrations
+
+python manage.py migrate
+```
+
+---
+
+## Create Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+---
+
+## Run Backend
+
+```bash
+python manage.py runserver
+```
+
+Backend runs on
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+# Frontend Setup
+
+Move to frontend
+
+```bash
+cd frontend
+```
+
+Install packages
+
+```bash
+npm install
+```
+
+Run frontend
+
+```bash
+npm run dev
+```
+
+Frontend runs on
+
+```
+http://localhost:5173
+```
+
+
+
+# Frontend Workflow
+
+1. View Plans
+2. Select Plan
+3. Create Subscription
+4. View Current Subscription
+5. Upgrade Plan
+6. Downgrade Plan
+7. Cancel Subscription
+
+---
+
+# Design Patterns Used
+
+- State Pattern
+- Factory Pattern
+- Service Layer
+- Repository-style separation through Django ORM
+- Snapshot Pattern for Plan Snapshot
+
+---
+
+# Error Handling
+
+- API validation
+- Loading states
+- Empty states
+- User-friendly error messages
+
+---
+
+# Future Improvements
+
+- Authentication (JWT)
+- User Management
+- Payment Gateway Integration
+- Email Notifications
+- Responsive UI
+- Docker Support
+- CI/CD Pipeline
+- Unit & Integration Tests
+
+---
+
+# Author
+
+Ankit Chauhan
+
+Backend Developer
+
+Python | Django | React

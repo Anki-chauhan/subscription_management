@@ -1,13 +1,8 @@
 from django.db import models
 from django.utils import timezone
 
-from .managers import ActiveManager
-
 
 class BaseModel(models.Model):
-    """
-    Base model for all project models.
-    """
 
     created_at = models.DateTimeField(auto_now_add=True)
 
