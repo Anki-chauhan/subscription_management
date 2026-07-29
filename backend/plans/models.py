@@ -43,3 +43,17 @@ class Plan(BaseModel):
 
     def __str__(self):
         return self.name
+    
+    def to_snapshot(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "tier": self.tier,
+            "price": str(self.price),
+            "duration_days": self.duration_days,
+            "max_projects": self.max_projects,
+            "api_limit": self.api_limit,
+            "team_members": self.team_members,
+            "has_sso": self.has_sso,
+            "is_active": self.is_active,
+        }
