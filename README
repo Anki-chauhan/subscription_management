@@ -10,7 +10,7 @@ This project demonstrates subscription lifecycle management using the **State Pa
 
 ### Backend
 
-- Python 3.12+
+- Python
 - Django
 - Django REST Framework
 - db.sqlite3
@@ -98,6 +98,7 @@ frontend/
 
 | Method | Endpoint |
 |---------|----------|
+| POST | /api/v1/plans/ |  
 | GET | /api/v1/plans/ |
 
 ---
@@ -216,34 +217,16 @@ http://localhost:5173
 
 # Frontend Workflow
 
-1. View Plans
+1. View Plans  -      http://localhost:5173/plans
 2. Select Plan
 3. Create Subscription
-4. View Current Subscription
+4. View Current Subscription  -   http://localhost:5173/subscriptions
 5. Upgrade Plan
 6. Downgrade Plan
 7. Cancel Subscription
 
 ---
 
-# Design Patterns Used
-
-- State Pattern
-- Factory Pattern
-- Service Layer
-- Repository-style separation through Django ORM
-- Snapshot Pattern for Plan Snapshot
-
----
-
-# Error Handling
-
-- API validation
-- Loading states
-- Empty states
-- User-friendly error messages
-
----
 
 # Future Improvements
 
